@@ -2,7 +2,7 @@
 * DISABLE_GAMMA=1 (to disable gamma support)
 * DISABLE_DPMS=1 (to disable dpms support)
 * DISABLE_IDLE=1 (to disable user idle time support)
-* DISABLE_DDC=1 (to disable [ddcutil](https://github.com/FedeDP/Clightd#ddcutil-support) support)
+* DISABLE_DDC=1 (to disable [ddcutil](https://github.com/FedeDP/Clightd/wiki/Ddcutil) support)
 
 ## Build instructions:
 Build and install:
