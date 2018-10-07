@@ -1,4 +1,5 @@
-Clightd is a bus interface that lets you easily set screen brightness, gamma temperature and get ambient brightness through webcam frames capture.
+Clightd is a bus interface that lets you easily set screen brightness, gamma temperature and get ambient brightness through webcam frames capture.  
+Als sensors are supported too.
 
 ## Dependencies
 * libsystemd >= 221 (systemd/sd-bus.h) or elogind (elogind/sd-bus.h)
