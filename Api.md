@@ -13,12 +13,12 @@
 | SetBrightness | d(bdu)s | <ul><li>Target pct</li><li>Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | True if no error happens | ✔ | |
 | GetGamma | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | Current display gamma temp | | ✔ |
 | SetGamma | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Smooth struct</li></ul> | b | True if no error happens | ✔ | ✔ |
-| CaptureWebcam | s | <ul><li>Webcam sysname(eg: Video0)</li></ul> | d | Frame's brightness in pct | ✔ | |
-| IsWebcamAvailable | s | <ul><li>Webcam sysname(eg: Video0) to be checked. NULL or Empty to check if any Webcam is available.</li></ul> | b | True if any webcam could be found | | |
-| CaptureAls | s | <ul><li>Als sysname</li></ul> | d | Current ambient brightness in pct | ✔ | |
-| IsAlsAvailable | s | <ul><li>Als sysname to be checked. NULL or Empty to check if any Als device is available.</li></ul> | b | True if any als sensor could be found | | |
-| CaptureSensor | s | <ul><li>Sensor (webcam or als) sysname</li></ul> | d | Ambient brightness in pct | ✔ | |
-| IsSensorAvailable | s | <ul><li>Webcam or Als sysname to be checked. NULL or Empty to check if any Sensor is available.</li></ul> | b | True if any sensor (webcam or als) could be found | | |
+| CaptureWebcam | s | <ul><li>Webcam sysname(eg: Video0)</li></ul> | sd | <ul><li>Webcam sysname captured</li><li>Frame's brightness in pct</li></ul> | ✔ | |
+| IsWebcamAvailable | s | <ul><li>Webcam sysname(eg: Video0) to be checked. NULL or Empty to check if any Webcam is available.</li></ul> | sb | <ul><li>Webcam sysname found</li><li>True if any webcam could be found</li></ul> | | |
+| CaptureAls | s | <ul><li>Als sysname</li></ul> | sd |  <ul><li>Als sysname captured</li><li>Current ambient brightness in pct</li></ul> | ✔ | |
+| IsAlsAvailable | s | <ul><li>Als sysname to be checked. NULL or Empty to check if any Als device is available</li></ul> | sb |  <ul><li>Als sysname found</li><li>True if any als sensor could be found</li></ul> | | |
+| CaptureSensor | s | <ul><li>Supported sensor sysname</li></ul> | sd |  <ul><li>Sensor captured</li><li>Ambient brightness in pct</li></ul> | ✔ | |
+| IsSensorAvailable | s | <ul><li>Supported sensor sysname to be checked. NULL or Empty to check if any Sensor is available.</li></ul> | sb |  <ul><li>Sensor found</li><li>True if any supported sensor could be found</li></ul> | | |
 | GetDpms | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | Current dpms state | |✔|
 | SetDpms | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | New setted dpms state | ✔ | ✔ |
 | GetDpmsTimeouts | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | iii | Dpms timeouts values |  | ✔ |
