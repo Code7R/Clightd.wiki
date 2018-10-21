@@ -11,3 +11,7 @@ Users wishing to use ddcutil features, should install a modules-load.d conf file
     # make install WITH_DDC=1
 
 On archlinux this is automatically accomplished by PKGBUILD.
+
+**Please note that current ddcutil has issues on some screens, as noted [here](https://github.com/FedeDP/Clight/issues/35).**  
+We (me and, above all, a couple of Clight users that were greatly involved in testing) worked together with ddcutil developer to fix these issues; they will be fixed in next ddcutil release.  
+See [ddcutil related issue](https://github.com/rockowitz/ddcutil/issues/60).
