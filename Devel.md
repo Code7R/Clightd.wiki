@@ -14,7 +14,7 @@ So, i thought it could be a good idea to develop a bus service that can be used 
 My idea is that anyone can now implement something similar to [clight](https://github.com/FedeDP/Clight) without messing with videodev/libudev and code in general.  
 A clight replacement, using clightd, can be something like (pseudo-code):
 
-    $ ambient_br = busctl call org.clightd.backlight /org/clightd/backlight org.clightd.backlight CaptureSensor "s" ""
-    $ busctl call org.clightd.backlight /org/clightd/backlight org.clightd.backlight SetBrightness "d(bdu)s" ambient_br 1 0.05 80 ""
+    $ ambient_br = busctl call org.clightd.backlight /org/clightd/backlight org.clightd.backlight CaptureSensor "si" "" 1
+    $ busctl call org.clightd.backlight /org/clightd/backlight org.clightd.backlight SetBrightness "d(bdu)s" $ambient_br 1 0.05 80 ""
     
 Last line will smoothly change current backlight on every internal and external screen it finds.
