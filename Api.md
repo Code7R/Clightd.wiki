@@ -1,40 +1,113 @@
-**Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first subsystem matching device it finds (through libudev).** It should be good to go in most cases.
+Clightd offers a bus interface at org.clightd.clightd that is splitted into various objects' paths/interfaces.
 
-## Methods
+## /org/clightd/clightd
 
-*Smooth struct* here means:  
-* b -> isSmooth (true for smooth change)
-* d (u for gamma) -> smooth step (eg: 0.02 for brightness, or 50 for gamma)
-* u -> smooth timeout: timeout for smoothing
+### Properties
+
+| Prop | OUT | OUT values | Writable | Const |
+|-|:-:|-|:-:|-|
+| Version | s | <ul><li>Clightd version</li></ul> | | ✔ |
+
+## /org/clightd/clightd/Backlight
+
+### Methods
 
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
 |-|:-:|-|:-:|-|:-:|-|
-| GetBrightness | s | <ul><li>Backlight interface for internal monitor</li></ul> | a(sd) | Array of struct with serialNumber and current backlight pct for each screen | | |
-| SetBrightness | d(bdu)s | <ul><li>Target pct</li><li>Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | True if no error happens | ✔ | |
-| GetGamma | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | Current display gamma temp | | ✔ |
-| SetGamma | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Smooth struct</li></ul> | b | True if no error happens | ✔ | ✔ |
-| CaptureWebcam | si | <ul><li>Webcam sysname(eg: Video0)</li><li>Number of frames to be captured</li></ul> | sad | <ul><li>Webcam sysname captured</li><li>Array of frames' brightness in pct</li></ul> | ✔ | |
-| IsWebcamAvailable | s | <ul><li>Webcam sysname(eg: Video0) to be checked. NULL or Empty to check if any Webcam is available.</li></ul> | sb | <ul><li>Webcam sysname found</li><li>True if any webcam could be found</li></ul> | | |
-| CaptureAls | si | <ul><li>Als sysname</li>Number of captures</ul> | sad |  <ul><li>Als sysname captured</li><li>Array of ambient brightness in pct</li></ul> | ✔ | |
-| IsAlsAvailable | s | <ul><li>Als sysname to be checked. NULL or Empty to check if any Als device is available</li></ul> | sb |  <ul><li>Als sysname found</li><li>True if any als sensor could be found</li></ul> | | |
-| CaptureSensor | si | <ul><li>Supported sensor sysname</li>Number of captures</ul> | sad |  <ul><li>Sensor captured</li><li>Array of ambient brightness in pct</li></ul> | ✔ | |
-| IsSensorAvailable | s | <ul><li>Supported sensor sysname to be checked. NULL or Empty to check if any Sensor is available.</li></ul> | sb |  <ul><li>Sensor found</li><li>True if any supported sensor could be found</li></ul> | | |
-| GetDpms | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | Current dpms state | |✔|
-| SetDpms | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | New setted dpms state | ✔ | ✔ |
-| GetDpmsTimeouts | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | iii | Dpms timeouts values |  | ✔ |
-| SetDpmsTimeouts | ssiii | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms timeouts</li></ul> | iii | New dpms timeouts | ✔ | ✔ |
-| GetIdleTime | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | Current idle time in ms | | ✔ |
+| Get | s | <ul><li>Backlight interface for internal monitor</li></ul> | a(sd) | <ul><li>Array of struct with serialNumber and current backlight pct for each screen</li></ul> | | |
+| Set | d(bdu)s | <ul><li>Target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
 
-## Properties
+**Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first subsystem matching device it finds (through libudev).**
 
-| Prop | OUT | OUT values |
-|-|:-:|-|
-| Version | s | <ul><li>Clightd version</li></ul> |
+*Backlight Smooth struct*:  
+* b -> isSmooth (true for smooth change)
+* d -> smooth step (eg: 0.02)
+* u -> smooth timeout: timeout for smoothing in ms
 
-## Signals
+## /org/clightd/clightd/Gamma
+
+### Methods
+
+| Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
+|-|:-:|-|:-:|-|:-:|-|
+| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ |
+| Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ |
+
+*Gamma Smooth struct*:  
+* b -> isSmooth (true for smooth change)
+* u -> smooth step (eg: 50)
+* u -> smooth timeout: timeout for smoothing in ms
+
+## /org/clightd/clightd/Sensor
+
+### Methods
+
+| Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
+|-|:-:|-|:-:|-|:-:|-|
+| Capture | si | <ul><li>Sensor sysname(eg: Video0 for webcam)</li><li>Number of frames to be captured</li></ul> | sad | <ul><li>Sensor sysname captured</li><li>Array of frames' brightness in pct</li></ul> | ✔ | |
+| IsAvailable | s | <ul><li>Sensor sysname(eg: Video0) to be checked. NULL or Empty to check if any sensor device is available.</li></ul> | sb | <ul><li>Sensor sysname found</li><li>True if any sensor could be found</li></ul> | | |
+
+**Note that passing an empty/NULL string as device sysname will make clightd use first sensor device it finds (through libudev).**  
+
+### Signals
 
 | Sig | OUT | OUT values |
 |-|:-:|-|
-| WebcamChanged | ss | <ul><li>Webcam's devpath</li><li>Action string, as received from udev. Eg: "add", "remove"</li></ul> |
-| AlsChanged | ss | <ul><li>Als' devpath</li><li>Action string, as received from udev. Eg: "add", "remove"</li></ul> |
-| SensorChanged | ss | <ul><li>Sensor's (webcam or als) devpath</li><li>Action string, as received from udev. Eg: "add", "remove"</li></ul> |
+| Changed | ss | <ul><li>Sensor's devpath</li><li>Action string, as received from udev. Eg: "add", "remove"</li></ul> |
+
+Supported sensors, by priority:
+* ALS devices
+* Camera devices
+
+For each supported device type, a new object path that implements same interface as /org/clightd/clightd/Sensor will be created to forcefully use that device's type. So these objects' paths are available too:
+* /org/clightd/clightd/Sensor/Als
+* /org/clightd/clightd/Sensor/Camera  
+
+*When a new sensor becomes available, a "Changed" signal is sent on both /org/clightd/clightd/Sensor and /org/clightd/clightd/Sensor/$SensorType object paths*.
+
+## /org/clightd/clightd/Dpms
+
+### Methods
+
+| Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
+|-|:-:|-|:-:|-|:-:|-|
+| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔|
+| Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ |
+| GetTimeouts | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | iii | <ul><li>Dpms timeouts values</li></lu> |  | ✔ |
+| SetTimeouts | ssiii | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms timeouts</li></ul> | iii | <ul><li>New dpms timeouts</li></ul> | ✔ | ✔ |
+
+## /org/clightd/clightd/Idle
+
+Idle interface is "client" based: you request a new Idle client, set required Client's properties, and then start it. 
+When you are finished, you can stop it and destroy it.  
+Note that caller is validated against desired client, ie: if you created Client0, you can only call methods and set properties on Client0. If you try on Client1, you will receive EPERM error.
+
+### Methods
+
+| Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
+|-|:-:|-|:-:|-|:-:|-|
+| GetClient | | | o | <ul><li>New Idle client's object path</li></ul> | | |
+| DestroyClient | o | <ul><li>Client's to be destroyed</li></ul> | | | | |
+
+## /org/clightd/clightd/Idle/ClientX
+
+### Properties
+
+| Prop | OUT | OUT values | Writable | Const |
+|-|:-:|-|:-:|-|
+| Display | s | <ul><li>Client's display</li></ul> | ✔ | |
+| AuthCookie | s | <ul><li>Client AuthCookie (Xauthority path on X)</li></ul> | ✔ | |
+| Timeout | u | <ul><li>Client's timeout in seconds</li></ul> | ✔ | |
+
+### Methods
+
+| Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
+|-|:-:|-|:-:|-|:-:|-|
+| Start | | | | | | |
+| Stop | | | | | | |
+
+### Signals
+
+| Sig | OUT | OUT values |
+|-|:-:|-|
+| Idle | b | <ul><li>New idle value for Client</li></ul> |
