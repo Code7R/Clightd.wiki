@@ -1,4 +1,4 @@
-Clightd offers a bus interface at org.clightd.clightd that is splitted into various objects' paths/interfaces.
+Clightd offers a bus interface at org.clightd.clightd that is splitted into various objects paths/interfaces.
 
 ## /org/clightd/clightd
 
