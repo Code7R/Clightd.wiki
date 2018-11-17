@@ -4,7 +4,7 @@ Als sensors are supported too.
 ## Dependencies
 * libsystemd >= 221 (systemd/sd-bus.h) or elogind (elogind/sd-bus.h)
 * libudev or libeudev (libudev.h)
-* [libmodule](https://github.com/FedeDP/libmodule) (module/module_easy.h and module/modules_easy.h)
+* [libmodule >= 3.1.0](https://github.com/FedeDP/libmodule) (module/module_easy.h, module/modules_easy.h, module/map.h)
 
 ### Needed only if built with gamma support:
 * libxrandr (X11/extensions/Xrandr.h)
