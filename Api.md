@@ -16,6 +16,8 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 |-|:-:|-|:-:|-|:-:|-|
 | Get | s | <ul><li>Backlight interface for internal monitor</li></ul> | a(sd) | <ul><li>Array of struct with serialNumber and current backlight pct for each screen</li></ul> | | |
 | Set | d(bdu)s | <ul><li>Target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| Raise | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| Lower | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
 
 **Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first subsystem matching device it finds (through libudev).**
 
