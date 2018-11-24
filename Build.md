@@ -5,14 +5,16 @@
 * DISABLE_DDC=1 (to disable [ddcutil](https://github.com/FedeDP/Clightd/wiki/Ddcutil) support)
 
 ## Build instructions:
-Build and install:
+To build clightd, after installing proper dependencies, you just need to issue a:
 
+    $ mkdir build
+    $ cd build
+    $ cmake ../
     $ make
+
+Eventually, to install it:
+
     # make install
-
-Uninstall:
-
-    # make uninstall
 
 **It is fully valgrind and cppcheck clean.**
 
