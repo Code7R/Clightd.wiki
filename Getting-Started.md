@@ -7,6 +7,7 @@ Als sensors are supported too.
 * [libmodule >= 3.1.0](https://github.com/FedeDP/libmodule) (module/module_easy.h, module/modules_easy.h, module/map.h)
 * cmake >= 3.5
 * gcc or clang
+* pkg-config
 * polkit (it is used at compile time only to know if Clightd must have a dep on polkitd.service or polkit.service)
 
 ### Needed only if built with gamma support:
