@@ -8,6 +8,8 @@ Als sensors are supported too.
 * cmake >= 3.5
 * gcc or clang
 * pkg-config
+
+## Optional build deps
 * polkit (it is used at compile time only to know if Clightd must have a dep on polkitd.service or polkit.service)
 
 ### Needed only if built with gamma support:
