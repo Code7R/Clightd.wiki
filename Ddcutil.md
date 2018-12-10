@@ -6,3 +6,6 @@ Clightd uses [ddcutil](https://github.com/rockowitz/ddcutil) C api to set extern
 
 Its support is obviously optional, as it is unfortunately not widely available (eg: ubuntu/debian do not even package ddcutil C api).  
 It is being pushed though (kde plasma is going to use it: https://phabricator.kde.org/D5381).  
+
+For Ubuntu users: note that C api is not packaged together with ddcutil package in latest ubuntu. You will have to build it from sources.  
+When building with ddcutil support enabled, an /usr/lib/modules-load.d/i2c_clightd.conf will be installed too; it will automatically load `i2c-dev` kernel module at startup for you.
