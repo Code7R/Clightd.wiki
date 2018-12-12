@@ -13,3 +13,4 @@ Welcome to the Clightd wiki!
     * [/org/clightd/clightd/Idle/ClientX](https://github.com/FedeDP/Clightd/wiki/Api#orgclightdclightdidleclientx)
 5. [Sensors](https://github.com/FedeDP/Clightd/wiki/Sensors)
 6. [DDCUtil](https://github.com/FedeDP/Clightd/wiki/Ddcutil)
+7. [Polkit](https://github.com/FedeDP/Clightd/wiki/Polkit-Support)
