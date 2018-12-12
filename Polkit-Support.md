@@ -7,7 +7,7 @@ Some users may desire to have their screen locked and still letting clight do it
 Best way to achieve it is through some [polkit](https://www.freedesktop.org/software/polkit/docs/latest/polkit.8.html) [authorization rules](https://wiki.archlinux.org/index.php/Polkit#Authorization_rules)
 
 Here are a couple of examples:
-1. Allow any user to call clightd (event inactive ones)
+1. Allow any user to call clightd (even inactive ones)
 ```
 cat /etc/polkit-1/rules.d/80-clightd.rules
 /* Allow any user to call clightd without authentication */
