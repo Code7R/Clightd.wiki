@@ -14,12 +14,20 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
 |-|:-:|-|:-:|-|:-:|-|
-| Get | s | <ul><li>Backlight interface for internal monitor</li></ul> | a(sd) | <ul><li>Array of struct with serialNumber and current backlight pct for each screen</li></ul> | | |
-| Set | d(bdu)s | <ul><li>Target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
-| Raise | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
-| Lower | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| GetAll | s | <ul><li>Backlight interface for internal monitor (*Nullable*)</li></ul> | a(sd) | <ul><li>Array of struct with serialNumber and current backlight pct for each screen</li></ul> | | |
+| SetAll | d(bdu)s | <ul><li>Target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface (*Nullable*)</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| RaiseAll | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface (*Nullable*)</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| LowerAll | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Internal laptop's screen interface (*Nullable*)</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| Get | s | <ul><li>Backlight serial</li></ul> | sd | <ul><li>Struct with serialNumber and current backlight pct for desired screen</li></ul> | | |
+| Set | d(bdu)s | <ul><li>Target pct</li><li>Backlight Smooth struct</li><li>Desired backlight serial</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| Raise | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Desired backlight serial</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
+| Lower | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Desired backlight serial</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | |
 
-**Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first subsystem matching device it finds (through libudev).**
+**Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first subsystem matching device it finds (through libudev) for SetAll/GetAll/RaiseAll/LowerAll methods!**
+
+**Note that Set/Get/Lower/Raise methods require an existent serial to be passed as parameter. You cannot pass a NULL/empty string even for internal laptop backlight.**
+
+**Note that {Set/Raise/Lower}All will fail with EEXIST if another {Set/Raise/Lower}All call is already running. Set/Raise/Lower will fail if desired serial is already being changed by some other clients.**
 
 *Backlight Smooth struct*:  
 * b -> isSmooth (true for smooth change)
@@ -46,8 +54,8 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | X only |
 |-|:-:|-|:-:|-|:-:|-|
-| Capture | si | <ul><li>Sensor sysname(eg: Video0 for webcam)</li><li>Number of frames to be captured</li></ul> | sad | <ul><li>Sensor sysname captured</li><li>Array of frames' brightness in pct</li></ul> | ✔ | |
-| IsAvailable | s | <ul><li>Sensor sysname(eg: Video0) to be checked. NULL or Empty to check if any sensor device is available.</li></ul> | sb | <ul><li>Sensor sysname found</li><li>True if any sensor could be found</li></ul> | | |
+| Capture | si | <ul><li>Sensor sysname(eg: Video0 for webcam) (*Nullable*)</li><li>Number of frames to be captured</li></ul> | sad | <ul><li>Sensor sysname captured</li><li>Array of frames' brightness in pct</li></ul> | ✔ | |
+| IsAvailable | s | <ul><li>Sensor sysname(eg: Video0) to be checked. (*Nullable*)</li></ul> | sb | <ul><li>Sensor sysname found</li><li>True if any sensor could be found</li></ul> | | |
 
 **Note that passing an empty/NULL string as device sysname will make clightd use first sensor device it finds (through libudev).**  
 
