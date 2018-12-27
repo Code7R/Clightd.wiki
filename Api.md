@@ -27,8 +27,6 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 
 **Note that Set/Get/Lower/Raise methods require an existent serial to be passed as parameter. You cannot pass a NULL/empty string even for internal laptop backlight.**
 
-**Note that {Set/Raise/Lower}All will fail with EEXIST if another {Set/Raise/Lower}All call is already running. Set/Raise/Lower will fail if desired serial is already being changed by some other clients.**
-
 *Backlight Smooth struct*:  
 * b -> isSmooth (true for smooth change)
 * d -> smooth step (eg: 0.02)
