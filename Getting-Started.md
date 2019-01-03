@@ -5,12 +5,10 @@ Als sensors are supported too.
 * libsystemd >= 221 (systemd/sd-bus.h) or elogind (elogind/sd-bus.h)
 * libudev or libeudev (libudev.h)
 * [libmodule >= 3.1.0](https://github.com/FedeDP/libmodule) (module/module_easy.h, module/modules_easy.h, module/map.h)
+* polkit-gobject-1
 * cmake >= 3.5
 * gcc or clang
 * pkg-config
-
-## Optional build deps
-* polkit (it is used at compile time only to know if Clightd must have a dep on polkitd.service or polkit.service)
 
 ### Needed only if built with gamma support:
 * libxrandr (X11/extensions/Xrandr.h)
