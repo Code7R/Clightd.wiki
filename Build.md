@@ -1,15 +1,15 @@
 ## Build time switches:
-* DISABLE_GAMMA=1 (to disable gamma support)
-* DISABLE_DPMS=1 (to disable dpms support)
-* DISABLE_IDLE=1 (to disable user idle time support)
-* DISABLE_DDC=1 (to disable [ddcutil](https://github.com/FedeDP/Clightd/wiki/Ddcutil) support)
+* ENABLE_GAMMA=1 (to enable gamma support)
+* ENABLE_DPMS=1 (to enable dpms support)
+* ENABLE_IDLE=1 (to enable user idle time support)
+* ENABLE_DDC=1 (to enable [ddcutil](https://github.com/FedeDP/Clightd/wiki/Ddcutil) support)
 
 ## Build instructions:
 To build clightd, after installing proper dependencies, you just need to issue a:
 
     $ mkdir build
     $ cd build
-    $ cmake ../
+    $ cmake -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_IDLE=1 -DENABLE_DPMS=1 ../
     $ make
 
 Eventually, to install it:
