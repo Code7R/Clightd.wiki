@@ -12,9 +12,24 @@ To build clightd, after installing proper dependencies, you just need to issue a
     $ cmake -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_IDLE=1 -DENABLE_DPMS=1 ../
     $ make
 
-Eventually, to install it:
+Installation - Generic OS
+-------------------------
 
     # make install
+
+Installation - Red Hat
+----------------------
+
+    $ cpack -G RPM
+
+And finally install generated RPM package.
+
+Installation - Debian
+---------------------
+
+    $ cpack -G DEB
+
+And finally install generated DEB package.
 
 **It is fully valgrind and cppcheck clean.**
 
