@@ -23,12 +23,8 @@ As of today, it is a generic DBus interface that is in no way uniquely linked to
 * libxext (X11/extensions/Xext.h)
 * libx11 (X11/Xlib.h)
 
-### Needed only if built with idle time support:
-* libxss (X11/extensions/scrnsaver.h)
-* libx11 (X11/Xlib.h)
-
 ### Needed only if built with ddcutil support:
-* ddcutil >= 0.9.0 (ddcutil_c_api.h)
+* ddcutil >= 0.9.5 (ddcutil_c_api.h)
 
 ## Runtime deps:
 * shared objects from build libraries
