@@ -89,8 +89,6 @@ For each supported device type, a new object path that implements same interface
 Idle interface is "client" based: you request a new Idle client, set required Client's properties, and then start it. 
 When you are finished, you can stop it and destroy it.  
 Note that caller is validated against desired client, ie: if you created Client0, you can only call methods and set properties on Client0. If you try on Client1, you will receive EPERM error.  
-Please also note that while no methods is explicitly X-only, for now internally Idle still uses xlib to gather information about Clients's idle times, thus this API still only works on X.  
-The good news is that new API has been written with wlroots Idle protocol in mind, thus it will be simple to port it on wlroots.
 
 ### Methods
 
@@ -105,8 +103,6 @@ The good news is that new API has been written with wlroots Idle protocol in min
 
 | Prop | OUT | OUT values | Writable | Const |
 |-|:-:|-|:-:|-|
-| Display | s | <ul><li>Client's display</li></ul> | ✔ | |
-| AuthCookie | s | <ul><li>Client AuthCookie (Xauthority path on X)</li></ul> | ✔ | |
 | Timeout | u | <ul><li>Client's timeout in seconds</li></ul> | ✔ | |
 
 ### Methods
