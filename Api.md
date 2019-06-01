@@ -82,7 +82,7 @@ For each supported device type, a new object path that implements same interface
 | Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔ | | ✔ | 
 | Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ | | ✔ |
 
-**Note: TTY is detected whenever an empty/NULL string is passed as env DISPLAY or XAUTHORITY.**
+**Note: TTY is detected whenever an empty/NULL string is passed as env DISPLAY.**
 
 ## /org/clightd/clightd/Idle
 
