@@ -81,8 +81,6 @@ For each supported device type, a new object path that implements same interface
 |-|:-:|-|:-:|-|:-:|-|
 | Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔|
 | Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ |
-| GetTimeouts | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | iii | <ul><li>Dpms timeouts values</li></lu> |  | ✔ |
-| SetTimeouts | ssiii | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms timeouts</li></ul> | iii | <ul><li>New dpms timeouts</li></ul> | ✔ | ✔ |
 
 ## /org/clightd/clightd/Idle
 
