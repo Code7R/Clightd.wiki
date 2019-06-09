@@ -25,7 +25,21 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 
 **Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first subsystem matching device it finds (through libudev) for SetAll/GetAll/RaiseAll/LowerAll methods!**
 
-**Note that Set/Get/Lower/Raise methods require an existent serial to be passed as parameter. You cannot pass a NULL/empty string even for internal laptop backlight.**
+**Note that Set/Get/Lower/Raise methods require an existent serial to be passed as parameter. You cannot pass a NULL/empty string, not even for internal laptop backlight.**
+
+**For Set/Get/Lower/Raise methods, for external monitors, you should pass device Serial Number or I2C bus**, as found through:
+```
+sudo ddcutil detect
+Display 1
+I2C bus:             /dev/i2c-1
+EDID synopsis:
+Mfg id:           ACI
+Model:            ASUS VX239
+Serial number:    G2LMTJ006007
+Manufacture year: 2016
+EDID version:     1.3
+VCP version:         2.1
+```
 
 *Backlight Smooth struct*:  
 * b -> isSmooth (true for smooth change)
