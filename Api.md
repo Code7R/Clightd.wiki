@@ -12,6 +12,11 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 
 ### Methods
 
+*Backlight Smooth struct*:  
+* b -> isSmooth (true for smooth change)
+* d -> smooth step (eg: 0.02)
+* u -> smooth timeout: timeout for smoothing in ms
+
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
 | GetAll | s | <ul><li>Backlight interface for internal monitor (*Nullable*)</li></ul> | a(sd) | <ul><li>Array of struct with serialNumber and current backlight pct for each screen</li></ul> | | ✔ | ✔ | ✔ |
@@ -27,7 +32,7 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 
 **Note that Set/Get/Lower/Raise methods require an existent serial to be passed as parameter. You cannot pass a NULL/empty string, not even for internal laptop backlight.**
 
-**For Set/Get/Lower/Raise methods, for external monitors, you should pass device Serial Number or I2C bus**, as found through:
+**In Set/Get/Lower/Raise methods, for external monitors, you should pass device Serial Number or I2C bus**, as found through:
 ```
 sudo ddcutil detect
 Display 1
@@ -41,24 +46,19 @@ EDID version:     1.3
 VCP version:         2.1
 ```
 
-*Backlight Smooth struct*:  
-* b -> isSmooth (true for smooth change)
-* d -> smooth step (eg: 0.02)
-* u -> smooth timeout: timeout for smoothing in ms
-
 ## /org/clightd/clightd/Gamma
 
 ### Methods
-
-| Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
-|-|:-:|-|:-:|-|:-:|-|:-:|-|
-| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | | |
-| Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | | |
 
 *Gamma Smooth struct*:  
 * b -> isSmooth (true for smooth change)
 * u -> smooth step (eg: 50)
 * u -> smooth timeout: timeout for smoothing in ms
+
+| Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
+|-|:-:|-|:-:|-|:-:|-|:-:|-|
+| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | | |
+| Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | | |
 
 ## /org/clightd/clightd/Sensor
 
