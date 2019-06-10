@@ -1,6 +1,6 @@
 ## SELinux integration
 
-A Clight user, @tminor, spent some time fixing Clightd integration with SELinux,  
+A Clight user, [@tminor](https://github.com/tminor), spent some time fixing Clightd integration with SELinux,  
 and finally offered its contribution: a SELinux type enforcement file:  
 ```
 module clightd 1.0;
