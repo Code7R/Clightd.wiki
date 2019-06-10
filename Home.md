@@ -14,3 +14,4 @@ Welcome to the Clightd wiki!
 5. [Sensors](https://github.com/FedeDP/Clightd/wiki/Sensors)
 6. [DDCUtil](https://github.com/FedeDP/Clightd/wiki/Ddcutil)
 7. [Polkit](https://github.com/FedeDP/Clightd/wiki/Polkit-Support)
+8. [SELinux](https://github.com/FedeDP/Clightd/wiki/SELinux)
