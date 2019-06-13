@@ -131,3 +131,13 @@ Note that caller is validated against desired client, ie: if you created Client0
 | Sig | OUT | OUT values |
 |-|:-:|-|
 | Idle | b | <ul><li>New idle value for Client</li></ul> |
+
+## /org/clightd/clightd/Screen
+
+Screen module offers an easy way to compute currently screen-emitted brightness.
+
+### Methods
+
+| Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
+|-|:-:|-|:-:|-|:-:|-|:-:|-|
+| GetEmittedBrightness | s | <ul><li>env DISPLAY</li></ul> | d | <ul><li>Current screen-emitted brightness, in pct</li></ul> | | ✔ | | |
