@@ -8,7 +8,13 @@ To build clightd, after installing proper dependencies, you just need to issue a
 
     $ mkdir build
     $ cd build
-    $ cmake -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_DPMS=1 ../
+    $ cmake \
+        -G "Unix Makefiles" \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_IDLE=1 -DENABLE_DPMS=1 \
+        ..
     $ make
 
 Installation - Generic OS
