@@ -25,7 +25,7 @@ Then, to build clightd, you just need to issue a:
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_INSTALL_LIBDIR=lib \
         -DCMAKE_BUILD_TYPE="Release" \
-        -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_IDLE=1 -DENABLE_DPMS=1 \
+        -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_DPMS=1 \
         ..
     $ make
 
