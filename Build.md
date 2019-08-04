@@ -4,7 +4,19 @@
 * ENABLE_DDC=1 (to enable [ddcutil](https://github.com/FedeDP/Clightd/wiki/Ddcutil) support)
 
 ## Build instructions:
-To build clightd, after installing proper dependencies, you just need to issue a:
+
+Install needed dependencies;  
+On Ubuntu:
+
+    $ sudo apt install build-essential cmake libsystemd-dev libxrandr-dev libxext6-dev
+
+On Fedora:
+
+    $ sudo dnf install @development-tools cmake systemd-devel libXrandr-devel libXext-devel
+
+Plus, you have to manually install [libmodule](https://github.com/FedeDP/libmodule) and [ddcutil](https://github.com/rockowitz/ddcutil) from sources.
+
+Then, to build clightd, you just need to issue a:
 
     $ mkdir build
     $ cd build
