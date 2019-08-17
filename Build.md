@@ -2,6 +2,7 @@
 * ENABLE_GAMMA=1 (to enable gamma support)
 * ENABLE_DPMS=1 (to enable dpms support)
 * ENABLE_DDC=1 (to enable [ddcutil](https://github.com/FedeDP/Clightd/wiki/Ddcutil) support)
+* ENABLE_SCREEN=1 (to enable screen emitted backlight computation support, X only)
 
 ## Build instructions:
 
@@ -25,7 +26,7 @@ Then, to build clightd, you just need to issue a:
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_INSTALL_LIBDIR=lib \
         -DCMAKE_BUILD_TYPE="Release" \
-        -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_DPMS=1 \
+        -DENABLE_DDC=1 -DENABLE_GAMMA=1 -DENABLE_DPMS=1 -DENABLE_SCREEN=1 \
         ..
     $ make
 
