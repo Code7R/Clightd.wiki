@@ -48,13 +48,3 @@ Installation - Debian
     $ cpack -G DEB
 
 And finally install generated DEB package.
-
-**It is fully valgrind and cppcheck clean.**
-
-### Valgrind is run with:
-
-    $ alias valgrind='valgrind --tool=memcheck --leak-check=full --track-origins=yes --show-leak-kinds=all -v'
-
-### Cppcheck is run with:
-
-    $  cppcheck --enable=style --enable=performance --enable=unusedFunction
