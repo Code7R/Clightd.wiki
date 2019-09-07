@@ -9,7 +9,7 @@ As of today, it is a generic DBus interface that is in no way uniquely linked to
 ## Build deps
 * libsystemd >= 221 (systemd/sd-bus.h) or elogind (elogind/sd-bus.h)
 * libudev or libeudev (libudev.h)
-* [libmodule >= 3.1.0](https://github.com/FedeDP/libmodule) (module/module_easy.h, module/modules_easy.h, module/map.h)
+* [libmodule >= 5.0.0](https://github.com/FedeDP/libmodule) (module/module_easy.h, module/modules_easy.h, module/map.h)
 * polkit-gobject-1
 * cmake >= 3.5
 * gcc or clang
