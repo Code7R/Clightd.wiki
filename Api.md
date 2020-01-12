@@ -69,11 +69,19 @@ VCP version:         2.1
 | Capture | sis | <ul><li>Sensor sysname(eg: Video0 for webcam) (*Nullable*)</li><li>Number of frames to be captured</li><li>Sensor settings string (*Nullable*)</li></ul> | sad | <ul><li>Sensor sysname captured</li><li>Array of frames' brightness in pct</li></ul> | ✔ | ✔ | ✔ | ✔ |
 | IsAvailable | s | <ul><li>Sensor sysname(eg: Video0) to be checked. (*Nullable*)</li></ul> | sb | <ul><li>Sensor sysname found</li><li>True if any sensor could be found</li></ul> | | ✔ | ✔ | ✔ |
 
-Sensor settings string can be used to further customize your webcam capture parameters.  
-It is useless right now for ALS devices.  
-The string should be built as "A=b,C=d" string, where A and C are v4l2 operation ids, and b and d are their desired values.  
+Sensor settings string can be used to further customize your sensor capture parameters; it should be built as "A=b,C=d" string.  
+#### Cameras Settings
+A and C are v4l2 operation ids, and b and d are their desired values.  
 Operation ids are taken from [<linux/v4l2-controls.h>](https://github.com/torvalds/linux/blob/master/include/uapi/linux/v4l2-controls.h).  
 Example: `"10094849=1,10094850=166"` means `"V4L2_CID_EXPOSURE_AUTO=V4L2_EXPOSURE_MANUAL,V4L2_CID_EXPOSURE_ABSOLUTE=166"`.
+
+#### ALS settings
+Right now for ALS 3 options are made available: "i", "m", "M".
+* "i" -> interval used by Clightd for polling sensor. It defaults to 20ms and it is the time Clightd waits before each sequential sensor reading (eg: when capturing 5 frames, it will sleep 20ms between each captured frame).
+* "m" -> minimum value threshold for sensor readings: if sensor reading is below this threshold, it will be set to this value.
+* "M" -> maximum value threshold for sensor readings: if sensor reading is above this threshold, it will be set to this value.
+
+Note that "m" and "M" affects ALS returned percentages.
 
 **Note that passing an empty/NULL string as device sysname will make clightd use first sensor device it finds (through libudev).**  
 
