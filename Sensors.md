@@ -9,7 +9,8 @@ API also offers _/org/clightd/clightd/Sensor/Als_ and _/org/clightd/clightd/Sens
 
 ### ALS devices
 
-Clightd should support any ALS device through udev. If you have an acpi-als device and it does not work properly, [it was reported](https://github.com/FedeDP/Clight/issues/111#issuecomment-573604758) that you may need an additional acpi call to enable the sensor: `echo \\_SB.PCI0.LPCB.EC0.ALSC 0x1 > /proc/acpi/call`.  
+Clightd should support any ALS device through udev. If you have an acpi-als device and it does not work properly, [it was reported](https://github.com/FedeDP/Clight/issues/111#issuecomment-573604758) that you may need an additional acpi call to enable the sensor:  
+`echo \\_SB.PCI0.LPCB.EC0.ALSC 0x1 > /proc/acpi/call`.   
 This call is needed at each reboot; thanks to u/bradbrad2x for its kind testing!
 
 
