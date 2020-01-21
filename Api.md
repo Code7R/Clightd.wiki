@@ -69,7 +69,7 @@ VCP version:         2.1
 | Capture | sis | <ul><li>Sensor sysname(eg: Video0 for webcam) (*Nullable*)</li><li>Number of frames to be captured</li><li>Sensor settings string (*Nullable*)</li></ul> | sad | <ul><li>Sensor sysname captured</li><li>Array of frames' brightness in pct</li></ul> | ✔ | ✔ | ✔ | ✔ |
 | IsAvailable | s | <ul><li>Sensor sysname(eg: Video0) to be checked. (*Nullable*)</li></ul> | sb | <ul><li>Sensor sysname found</li><li>True if any sensor could be found</li></ul> | | ✔ | ✔ | ✔ |
 
-To know more about Sensor API and available settings strings, head to [Sensor](https://github.com/FedeDP/Clightd/wiki/Sensors) wiki page.
+To know more about Sensor API and available settings strings, head to [Sensors](https://github.com/FedeDP/Clightd/wiki/Sensors) wiki page.
 
 **Note that passing an empty/NULL string as device sysname will make clightd use first sensor device it finds (through libudev).**  
 
