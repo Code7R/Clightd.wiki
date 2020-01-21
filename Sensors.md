@@ -1,16 +1,66 @@
 ## Sensors support
 
 Clightd supports both **Camera** and **ALS devices**.  
-It offers an unified API to use them under _/org/clightd/clightd/Sensor_: `Capture` and `IsAvailable`.
+Moreover, since Clightd 4.1, a **Custom** sensor has been added.  
+
+Clightd offers an unified API to use these sensors under [_/org/clightd/clightd/Sensor_](https://github.com/FedeDP/Clightd/wiki/Api#orgclightdclightdsensor): `Capture` and `IsAvailable`.
 When using these methods, if no device is specified, first supported sensor found will be used.  
 Obviously, ALS devices have higher priority as they are less power hungry and offer better results.  
+This is the priority list:
+* ALS
+* Camera
+* Custom
 
-API also offers _/org/clightd/clightd/Sensor/Als_ and _/org/clightd/clightd/Sensor/Camera_ object paths that implement _org.clightd.clightd.Sensor_ interface, but only for chosen sensor type.
+API also offers specific paths for each sensor: _/org/clightd/clightd/Sensor/Als_, _/org/clightd/clightd/Sensor/Camera_ and _/org/clightd/clightd/Sensor/Custom_ implement _org.clightd.clightd.Sensor_ interface, but only for chosen sensor type.
 
-### ALS devices
+### Camera
+
+Clightd should support any capture device, both internal or USB, through udev.  
+Supported capture format are Greyscale and YUV.
+
+### ALS
 
 Clightd should support any ALS device through udev. If you have an acpi-als device and it does not work properly, [it was reported](https://github.com/FedeDP/Clight/issues/111#issuecomment-573604758) that you may need an additional acpi call to enable the sensor:  
 `echo \\_SB.PCI0.LPCB.EC0.ALSC 0x1 > /proc/acpi/call`.   
 This call is needed at each reboot; thanks to u/bradbrad2x for its kind testing!
 
+### Custom
 
+Custom sensor were made available to support your own sensor source; it just requires a text file with an integer and it can be filled by any source.  
+This means you theoretically should be able to eg: read ambient light values from your smartphone to a text file and let Clightd gracefully handle the value.  
+Custom sensor behaviour depends upon "interface" parameter:
+* if empty, it will use first file it finds into /etc/clightd/sensors.d/ folder, in alphabetical order
+* if absolute path, it will just use "interface" as a path to be read from
+* if relative path, it will try to find "interface" file into /etc/clightd/sensors.d/ folder
+
+Note also that /etc/clightd/sensors.d/ is monitored for changes through [inotify](http://man7.org/linux/man-pages/man7/inotify.7.html), thus you can runtime-add a new custom sensor to the folder and a dbus signal will be emitted, and clightd will start using it from subsequent calls.
+
+## Settings String
+
+Sensor settings string can be used to further customize your sensor capture parameters; it should be built as "A=b,C=d" string.
+
+### Camera
+
+A and C are v4l2 operation ids, and b and d are their desired values.
+Operation ids are taken from <linux/v4l2-controls.h>.
+Example: "10094849=1,10094850=166" means "V4L2_CID_EXPOSURE_AUTO=V4L2_EXPOSURE_MANUAL,V4L2_CID_EXPOSURE_ABSOLUTE=166".
+
+### ALS
+
+Three options are made available: "i", "m", "M".
+
+* "i" -> interval used by Clightd for polling sensor. It defaults to 20ms and it is the time Clightd waits before each sequential sensor reading (eg: when capturing 5 frames, it will sleep 20ms between each captured frame).
+* "m" -> minimum value threshold for sensor readings: if sensor reading is below this threshold, it will be set to this value.
+* "M" -> maximum value threshold for sensor readings: if sensor reading is above this threshold, it will be set to this value.
+
+Note that "m" and "M" affects returned percentages (valued as `read_value / maximum`, and read_value is bounded to minimum and maximum values).
+
+### Custom
+
+Three options are made available: "i", "m", "M".
+
+* "i" -> interval used by Clightd for polling text file. It defaults to 20ms and it is the time Clightd waits before each sequential file reading (eg: when capturing 5 frames, it will sleep 20ms between each read).
+* "m" -> minimum value threshold for sensor readings: if sensor reading is below this threshold, it will be set to this value.
+* "M" -> maximum value threshold for sensor readings: if sensor reading is above this threshold, it will be set to this value.
+
+Note that "m" and "M" affects returned percentages (valued as `read_value / maximum`, and read_value is bounded to minimum and maximum values).
