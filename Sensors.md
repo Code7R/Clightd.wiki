@@ -29,11 +29,11 @@ This call is needed at each reboot; thanks to u/bradbrad2x for its kind testing!
 Custom sensor were made available to support your own sensor source; it just requires a text file with an integer and it can be filled by any source.  
 This means you theoretically should be able to eg: read ambient light values from your smartphone to a text file and let Clightd gracefully handle the value.  
 Custom sensor behaviour depends upon "sysname" parameter:
-* if empty, it will use first file it finds into /etc/clightd/sensors.d/ folder, in alphabetical order
+* if empty, it will use first file it finds into _/etc/clightd/sensors.d/_ folder, in alphabetical order
 * if absolute path, it will just use "sysname" as a path to be read from
-* if relative path, it will try to find "sysname" file into /etc/clightd/sensors.d/ folder
+* if relative path, it will try to find "sysname" file into _/etc/clightd/sensors.d/_ folder
 
-Note also that /etc/clightd/sensors.d/ is monitored for changes through [inotify](http://man7.org/linux/man-pages/man7/inotify.7.html), thus you can runtime-add a new custom sensor to the folder and a dbus signal will be emitted, and clightd will start using it from subsequent calls.
+Note also that _/etc/clightd/sensors.d/_ is monitored for changes through [inotify](http://man7.org/linux/man-pages/man7/inotify.7.html), thus you can runtime-add a new custom sensor to the folder and a dbus signal will be emitted, and clightd will start using it from subsequent calls.
 
 ## Settings String
 
