@@ -29,3 +29,8 @@ As of today, it is a generic DBus interface that is in no way uniquely linked to
 ## Runtime deps:
 * shared objects from build libraries
 * polkit
+
+## Cmdline parameters
+Clightd supports 2 cmdline parameters:
+* -v/--version -> prints clightd version and leaves
+* -c/--vpcode -> to change DDCUtil vpcode used by clightd to manage external monitors backlight
