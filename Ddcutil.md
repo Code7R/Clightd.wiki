@@ -1,4 +1,7 @@
 ## Ddcutil support
+
+### Informations
+
 Clightd uses [ddcutil](https://github.com/rockowitz/ddcutil) C api to set external monitor brightness and thus supporting desktop PCs too.  
 
 > ddcutil is a program for querying and changing monitor settings, such as brightness and color levels.  
@@ -9,3 +12,13 @@ It is being pushed though (kde plasma is going to use it: https://phabricator.kd
 
 **For Ubuntu users: note that C api is not packaged together with ddcutil package in latest ubuntu. You will have to build it from sources.**  
 When building with ddcutil support enabled, an /usr/lib/modules-load.d/i2c_clightd.conf will be installed too; it will automatically load `i2c-dev` kernel module at startup for you.
+
+### Customize Monitor Backlight VCP code
+
+As noted [here](https://github.com/FedeDP/Clightd/issues/37), not all monitor expose same VCP feature code to manage backlight; thus, since Clightd 4.1, users are able to customize the code.
+By default, it is 0x10 and it should work in most cases.
+You can customize that in 2 ways:
+* using a [cmdline parameter](https://github.com/FedeDP/Clightd/issues/37)
+* through a shell env variable: "CLIGHTD_BL_VCP"
+
+
