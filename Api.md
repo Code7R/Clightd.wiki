@@ -28,11 +28,9 @@ Clightd offers a bus interface at org.clightd.clightd that is splitted into vari
 | Raise | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Desired backlight serial</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | ✔ | ✔ |
 | Lower | d(bdu)s | <ul><li>Relative to current backlight pct target pct</li><li>Backlight Smooth struct</li><li>Desired backlight serial</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | ✔ | ✔ |
 
-**Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first subsystem matching device it finds (through libudev) for SetAll/GetAll/RaiseAll/LowerAll methods!**
+**Note that passing an empty/NULL string as internal backlight interface parameter will make clightd use first device it finds (through libudev and ddcutil)!**
 
-**Note that Set/Get/Lower/Raise methods require an existent serial to be passed as parameter. You cannot pass a NULL/empty string, not even for internal laptop backlight.**
-
-**In Set/Get/Lower/Raise methods, for external monitors, you should pass device Serial Number or I2C bus**, as found through:
+**For external monitors, you should use device Serial Number or I2C bus**, as found through:
 ```
 sudo ddcutil detect
 Display 1
