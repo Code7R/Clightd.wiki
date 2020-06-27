@@ -44,6 +44,12 @@ EDID version:     1.3
 VCP version:         2.1
 ```
 
+### Signals
+
+| Sig | OUT | OUT values |
+|-|:-:|-|
+| Changed | sd | <ul><li>Backlight interface</li><li>New backlight level</li></ul> |
+
 ## /org/clightd/clightd/Gamma
 
 ### Methods
@@ -80,10 +86,12 @@ To know more about Sensor API and available settings strings, head to [Sensors](
 Supported sensors, by priority:
 * ALS devices
 * Camera devices
+* Custom devices
 
 For each supported device type, a new object path that implements same interface as /org/clightd/clightd/Sensor will be created to forcefully use that device's type. So these objects' paths are available too:
 * /org/clightd/clightd/Sensor/Als
-* /org/clightd/clightd/Sensor/Camera  
+* /org/clightd/clightd/Sensor/Camera
+* /org/clightd/clightd/Sensor/Custom
 
 *When a new sensor becomes available, a "Changed" signal is sent on both /org/clightd/clightd/Sensor and /org/clightd/clightd/Sensor/$SensorType object paths*.
 
