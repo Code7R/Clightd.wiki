@@ -64,7 +64,7 @@ VCP version:         2.1
 | Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | | |
 | Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | | |
 
-## /org/clightd/clightd/Sensor
+## /org/clightd/clightd/[Sensor](https://github.com/FedeDP/Clightd/wiki/Sensors)
 
 ### Methods
 
@@ -82,16 +82,6 @@ To know more about Sensor API and available settings strings, head to [Sensors](
 | Sig | OUT | OUT values |
 |-|:-:|-|
 | Changed | ss | <ul><li>Sensor's devpath</li><li>Action string, as received from udev. Eg: "add", "remove"</li></ul> |
-
-Supported sensors, by priority:
-* ALS devices
-* Camera devices
-* Custom devices
-
-For each supported device type, a new object path that implements same interface as /org/clightd/clightd/Sensor will be created to forcefully use that device's type. So these objects' paths are available too:
-* /org/clightd/clightd/Sensor/Als
-* /org/clightd/clightd/Sensor/Camera
-* /org/clightd/clightd/Sensor/Custom
 
 *When a new sensor becomes available, a "Changed" signal is sent on both /org/clightd/clightd/Sensor and /org/clightd/clightd/Sensor/$SensorType object paths*.
 
