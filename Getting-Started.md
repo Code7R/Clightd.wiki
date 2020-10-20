@@ -14,6 +14,7 @@ As of today, it is a generic DBus interface that is in no way uniquely linked to
 * cmake >= 3.5
 * gcc or clang
 * pkg-config
+* libjpeg-turbo (jpeglib.h)
 
 ### Needed only if built with gamma support:
 * libxrandr (X11/extensions/Xrandr.h)
