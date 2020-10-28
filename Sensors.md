@@ -8,7 +8,7 @@ When using these methods, if no device is specified, first supported sensor foun
 Obviously, ALS devices have higher priority as they are less power hungry and offer better results.  
 This is the priority list:
 * ALS
-* Yoctolight
+* YoctoLight
 * Camera
 * Custom
 
