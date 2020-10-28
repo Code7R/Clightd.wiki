@@ -8,10 +8,11 @@ When using these methods, if no device is specified, first supported sensor foun
 Obviously, ALS devices have higher priority as they are less power hungry and offer better results.  
 This is the priority list:
 * ALS
+* Yoctolight
 * Camera
 * Custom
 
-API also offers specific paths for each sensor: _/org/clightd/clightd/Sensor/Als_, _/org/clightd/clightd/Sensor/Camera_ and _/org/clightd/clightd/Sensor/Custom_ implement _org.clightd.clightd.Sensor_ interface, but only for chosen sensor type.
+API also offers specific paths for each sensor: _/org/clightd/clightd/Sensor/Als_, /org/clightd/clightd/Sensor/YoctoLight, _/org/clightd/clightd/Sensor/Camera_ and _/org/clightd/clightd/Sensor/Custom_ implement _org.clightd.clightd.Sensor_ interface, but only for chosen sensor type.
 
 ### Camera
 
@@ -23,6 +24,11 @@ Supported capture format are Greyscale, YUYV and MJPEG (V4L2_PIX_FMT_GREY, V4L2_
 Clightd should support any ALS device through udev. If you have an acpi-als device and it does not work properly, [it was reported](https://github.com/FedeDP/Clight/issues/111#issuecomment-573604758) that you may need an additional acpi call to enable the sensor:  
 `echo \\_SB.PCI0.LPCB.EC0.ALSC 0x1 > /proc/acpi/call`.   
 This call is needed at each reboot; thanks to u/bradbrad2x for its kind testing!
+
+### YoctoLight
+
+Clightd does support [Yoctolight](http://www.yoctopuce.com/EN/products/usb-environmental-sensors/yocto-light-v3) devices through libusb.  
+Those are tiny usb als devices.
 
 ### Custom
 
@@ -45,7 +51,7 @@ A and C are v4l2 operation ids, and b and d are their desired values.
 Operation ids are taken from <linux/v4l2-controls.h>.
 Example: "10094849=1,10094850=166" means "V4L2_CID_EXPOSURE_AUTO=V4L2_EXPOSURE_MANUAL,V4L2_CID_EXPOSURE_ABSOLUTE=166".
 
-### ALS
+### ALS/YoctoLight
 
 Three options are made available: "i", "m", "M".
 
