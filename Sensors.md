@@ -12,7 +12,7 @@ This is the priority list:
 * Camera
 * Custom
 
-API also offers specific paths for each sensor: _/org/clightd/clightd/Sensor/Als_, /org/clightd/clightd/Sensor/YoctoLight, _/org/clightd/clightd/Sensor/Camera_ and _/org/clightd/clightd/Sensor/Custom_ implement _org.clightd.clightd.Sensor_ interface, but only for chosen sensor type.
+API also offers specific paths for each sensor: _/org/clightd/clightd/Sensor/Als_, _/org/clightd/clightd/Sensor/YoctoLight_, _/org/clightd/clightd/Sensor/Camera_ and _/org/clightd/clightd/Sensor/Custom_ implement _org.clightd.clightd.Sensor_ interface, but only for chosen sensor type.
 
 ### Camera
 
