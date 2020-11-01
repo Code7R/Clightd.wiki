@@ -59,7 +59,7 @@ Note that besides main object path, Gamma exposes 3 "plugins" paths:
 * /org/clightd/clightd/Gamma/Wl
 * /org/clightd/clightd/Gamma/Drm
 
-When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead.  
+When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead given the above priority-listed list.  
 
 ### Methods
 
@@ -75,7 +75,7 @@ When calling any of those, their plugin will be used; when calling main object p
 
 ### Signals
 
-Note that a signal will be sent on both main object path, and used plugin's path.
+Note that a signal will be sent on both main object path and used plugin's path.
 
 | Sig | OUT | OUT values |
 |-|:-:|-|
@@ -109,7 +109,7 @@ Note that besides main object path, Dpms exposes 3 "plugins" paths:
 * /org/clightd/clightd/Dpms/Wl
 * /org/clightd/clightd/Dpms/Drm
 
-When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead.  
+When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead given the above priority-listed list.  
 
 ### Methods
 
@@ -120,13 +120,11 @@ When calling any of those, their plugin will be used; when calling main object p
 
 ### Signals
 
-Note that a signal will be sent on both main object path, and used plugin's path.
+Note that a signal will be sent on both main object path and used plugin's path.
 
 | Sig | OUT | OUT values |
 |-|:-:|-|
 | Changed | si | <ul><li>Display</li><li>New DPMS level</li></ul> |
-
-**Note: TTY is detected whenever an empty/NULL string is passed as env DISPLAY.**
 
 ## /org/clightd/clightd/Idle
 
