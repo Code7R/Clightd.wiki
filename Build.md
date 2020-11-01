@@ -10,11 +10,11 @@
 Install needed dependencies;  
 On Ubuntu:
 
-    $ sudo apt install build-essential pkg-config cmake libsystemd-dev libxrandr-dev libxext6-dev policykit-1 libpolkit-gobject-1-dev libjpeg-turbo8-dev libusb-dev
+    $ sudo apt install build-essential pkg-config cmake libsystemd-dev libxrandr-dev libxext6-dev policykit-1 libpolkit-gobject-1-dev libjpeg-turbo8-dev libusb-dev libwayland-dev libdrm-dev
 
 On Fedora:
 
-    $ sudo dnf install @development-tools cmake systemd-devel libXrandr-devel libXext-devel polkit libjpeg-turbo-devel libusb-devel
+    $ sudo dnf install @development-tools cmake systemd-devel libXrandr-devel libXext-devel polkit libjpeg-turbo-devel libusb-devel wayland-devel libdrm-devel
 
 Plus, you have to manually install [libmodule](https://github.com/FedeDP/libmodule) and [ddcutil](https://github.com/rockowitz/ddcutil) from sources.
 
