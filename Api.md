@@ -52,6 +52,15 @@ VCP version:         2.1
 
 ## /org/clightd/clightd/Gamma
 
+## /org/clightd/clightd/Gamma
+
+Note that besides main object path, Gamma exposes 3 "plugins" paths: 
+* /org/clightd/clightd/Gamma/Xorg
+* /org/clightd/clightd/Gamma/Wl
+* /org/clightd/clightd/Gamma/Drm
+
+When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead.  
+
 ### Methods
 
 *Gamma Smooth struct*:  
@@ -65,6 +74,8 @@ VCP version:         2.1
 | Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | | |
 
 ### Signals
+
+Note that a signal will be sent on both main object path, and used plugin's path.
 
 | Sig | OUT | OUT values |
 |-|:-:|-|
@@ -93,6 +104,13 @@ To know more about Sensor API and available settings strings, head to [Sensors](
 
 ## /org/clightd/clightd/Dpms
 
+Note that besides main object path, Dpms exposes 3 "plugins" paths: 
+* /org/clightd/clightd/Dpms/Xorg
+* /org/clightd/clightd/Dpms/Wl
+* /org/clightd/clightd/Dpms/Drm
+
+When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead.  
+
 ### Methods
 
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
@@ -101,6 +119,8 @@ To know more about Sensor API and available settings strings, head to [Sensors](
 | Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ | | ✔ |
 
 ### Signals
+
+Note that a signal will be sent on both main object path, and used plugin's path.
 
 | Sig | OUT | OUT values |
 |-|:-:|-|
