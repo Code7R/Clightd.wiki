@@ -64,6 +64,12 @@ VCP version:         2.1
 | Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | | |
 | Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | | |
 
+### Signals
+
+| Sig | OUT | OUT values |
+|-|:-:|-|
+| Changed | si | <ul><li>Display</li><li>New temp</li></ul> |
+
 ## /org/clightd/clightd/[Sensor](https://github.com/FedeDP/Clightd/wiki/Sensors)
 
 ### Methods
@@ -93,6 +99,12 @@ To know more about Sensor API and available settings strings, head to [Sensors](
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
 | Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔ | | ✔ | 
 | Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ | | ✔ |
+
+### Signals
+
+| Sig | OUT | OUT values |
+|-|:-:|-|
+| Changed | si | <ul><li>Display</li><li>New DPMS level</li></ul> |
 
 **Note: TTY is detected whenever an empty/NULL string is passed as env DISPLAY.**
 
