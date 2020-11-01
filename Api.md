@@ -50,16 +50,7 @@ VCP version:         2.1
 |-|:-:|-|
 | Changed | sd | <ul><li>Backlight interface</li><li>New backlight level</li></ul> |
 
-## /org/clightd/clightd/Gamma
-
-## /org/clightd/clightd/Gamma
-
-Note that besides main object path, Gamma exposes 3 "plugins" paths: 
-* /org/clightd/clightd/Gamma/Xorg
-* /org/clightd/clightd/Gamma/Wl
-* /org/clightd/clightd/Gamma/Drm
-
-When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead given the above priority-listed list.  
+## /org/clightd/clightd/[Gamma](https://github.com/FedeDP/Clightd/wiki/Gamma) 
 
 ### Methods
 
@@ -74,8 +65,6 @@ When calling any of those, their plugin will be used; when calling main object p
 | Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | | |
 
 ### Signals
-
-Note that a signal will be sent on both main object path and used plugin's path.
 
 | Sig | OUT | OUT values |
 |-|:-:|-|
