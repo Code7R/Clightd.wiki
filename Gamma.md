@@ -1,7 +1,11 @@
 Since Clightd 5.0, Gamma API exposes 3 different plugins (priority-listed below):
-* Xorg
-* Wl
-* Drm
+* /org/clightd/clightd/Gamma/Xorg
+* /org/clightd/clightd/Gamma/Wl
+* /org/clightd/clightd/Gamma/Drm
+
+When calling any of those, their plugin will be used; when calling main object path first available plugin will be used instead given the above priority-listed list. 
+
+Note that `Changed` signal will be sent on both main object path and used plugin's path.
 
 The API is the same for any of those plugins; but first 2 input parameters ("ss") meaning changes:
 
