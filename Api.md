@@ -61,8 +61,8 @@ VCP version:         2.1
 
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
-| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | | |
-| Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | | |
+| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | ✔ | ✔ |
+| Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | ✔ | ✔ |
 
 ### Signals
 
@@ -97,8 +97,8 @@ To know more about Sensor API and available settings strings, head to [Sensors](
 
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
-| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔ | | ✔ | 
-| Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ | | ✔ |
+| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔ | ✔ | ✔ | 
+| Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ | ✔ | ✔ |
 
 ### Signals
 
