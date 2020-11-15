@@ -17,7 +17,9 @@ API also offers specific paths for each sensor: _/org/clightd/clightd/Sensor/Als
 ### Camera
 
 Clightd should support any capture device, both internal or USB, through udev.  
-Supported capture format are Greyscale, YUYV and MJPEG (V4L2_PIX_FMT_GREY, V4L2_PIX_FMT_YUYV, V4L2_PIX_FMT_MJPEG).
+Supported capture format are Greyscale, YUYV and MJPEG (V4L2_PIX_FMT_GREY, V4L2_PIX_FMT_YUYV, V4L2_PIX_FMT_MJPEG).  
+To find out your camera supported formats, use:
+`v4l2-ctl --device /dev/video0 --list-formats`
 
 ### ALS
 
