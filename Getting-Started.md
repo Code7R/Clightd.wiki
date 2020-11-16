@@ -10,19 +10,26 @@ As of today, it is a generic DBus interface that is in no way uniquely linked to
 * libsystemd >= 221 (systemd/sd-bus.h) or elogind (elogind/sd-bus.h)
 * libudev or libeudev (libudev.h)
 * [libmodule >= 5.0.0](https://github.com/FedeDP/libmodule) (module/module_easy.h, module/modules_easy.h, module/map.h)
+* libjpeg-turbo (jpeglib.h)
+* libusb (libusb.h)
 * polkit-gobject-1
 * cmake >= 3.5
 * gcc or clang
 * pkg-config
-* libjpeg-turbo (jpeglib.h)
 
 ### Needed only if built with gamma support:
 * libxrandr (X11/extensions/Xrandr.h)
 * libx11 (X11/Xlib.h)
+* libwayland (wayland-client.h)
+* libdrm (xf86drm.h, xf86drmMode.h)
+* wayland-scanner
 
 ### Needed only if built with dpms support:
 * libxext (X11/extensions/Xext.h)
 * libx11 (X11/Xlib.h)
+* libwayland (wayland-client.h)
+* libdrm (xf86drm.h, xf86drmMode.h)
+* wayland-scanner
 
 ### Needed only if built with ddcutil support:
 * ddcutil >= 0.9.5 (ddcutil_c_api.h)
