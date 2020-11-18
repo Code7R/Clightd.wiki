@@ -17,7 +17,7 @@ The API is the same for any of those plugins; but first 2 input parameters ("ss"
 * $WAYLAND_DISPLAY
 * $XDG_RUNTIME_DIR
 
-**Support on wayland requires the compositor to implement `org_kde_kwin_dpms` protocol.**
+**Support on wayland requires the compositor to implement `wlr-screencopy-unstable-v1` protocol.**
 
 ### Fb
 
