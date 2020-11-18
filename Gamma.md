@@ -24,7 +24,5 @@ _On Wayland, Gamma smooth transitions are not supported._
 
 ### Drm
 
-* card number (found through `ls /dev/dri/card*`)
+* card (if empty, defaults to `/dev/dri/card0`)
 * unused
-
-_When first param is left empty, clightd will fallback to "0", making it try to use /dev/dri/card0._
