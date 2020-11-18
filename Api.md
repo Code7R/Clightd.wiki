@@ -140,7 +140,7 @@ Note that caller is validated against desired client, ie: if you created Client0
 |-|:-:|-|
 | Idle | b | <ul><li>New idle value for Client</li></ul> |
 
-## /org/clightd/clightd/Screen
+## /org/clightd/clightd/[Screen](https://github.com/FedeDP/Clightd/wiki/Screen)
 
 Screen module offers an easy way to compute currently screen-emitted brightness.
 
