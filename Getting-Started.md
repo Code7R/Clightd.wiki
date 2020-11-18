@@ -31,6 +31,11 @@ As of today, it is a generic DBus interface that is in no way uniquely linked to
 * libdrm (xf86drm.h, xf86drmMode.h)
 * wayland-scanner
 
+### Needed only if built with screen support:
+* libx11 (X11/Xlib.h)
+* libwayland (wayland-client.h)
+* wayland-scanner
+
 ### Needed only if built with ddcutil support:
 * ddcutil >= 0.9.5 (ddcutil_c_api.h)
 
