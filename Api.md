@@ -148,4 +148,4 @@ Screen module offers an easy way to compute currently screen-emitted brightness.
 
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
-| GetEmittedBrightness | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | d | <ul><li>Current screen-emitted brightness, in pct</li></ul> | | ✔ | | |
+| GetEmittedBrightness | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | d | <ul><li>Current screen-emitted brightness, in pct</li></ul> | | ✔ | ✔ | ✔ |
