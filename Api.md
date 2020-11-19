@@ -59,10 +59,13 @@ VCP version:         2.1
 * u -> smooth step (eg: 50)
 * u -> smooth timeout: timeout for smoothing in ms
 
+**Note that both ID and AUTH here below have different meaning for different plugins.** 
+Be sure to check out also https://github.com/FedeDP/Clightd/wiki/Gamma.
+
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
-| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | ✔ | ✔ |
-| Set | ssi(buu) | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | ✔ | ✔ |
+| Get | ss | <ul><li>env ID</li><li>env AUTH</li></ul> | i | <ul><li>Current display gamma temp</li></ul> | | ✔ | ✔ | ✔ |
+| Set | ssi(buu) | <ul><li>env ID</li><li>env AUTH</li><li>New gamma value</li><li>Gamma Smooth struct</li></ul> | b | <ul><li>True if no error happens</li></ul> | ✔ | ✔ | ✔ | ✔ |
 
 ### Signals
 
@@ -95,10 +98,13 @@ To know more about Sensor API and available settings strings, head to [Sensors](
 
 ### Methods
 
+**Note that both ID and AUTH here below have different meaning for different plugins.** 
+Be sure to check out also https://github.com/FedeDP/Clightd/wiki/Dpms.
+
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
-| Get | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔ | ✔ | ✔ | 
-| Set | ssi | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ | ✔ | ✔ |
+| Get | ss | <ul><li>env ID</li><li>env AUTH</li></ul> | i | <ul><li>Current dpms state</li></ul> | |✔ | ✔ | ✔ | 
+| Set | ssi | <ul><li>env ID</li><li>env AUTH</li><li>New dpms state</li></ul> | i | <ul><li>New setted dpms state</li></ul> | ✔ | ✔ | ✔ | ✔ |
 
 ### Signals
 
@@ -146,6 +152,9 @@ Screen module offers an easy way to compute currently screen-emitted brightness.
 
 ### Methods
 
+**Note that both ID and AUTH here below have different meaning for different plugins.** 
+Be sure to check out also https://github.com/FedeDP/Clightd/wiki/Screen.
+
 | Method | IN | IN values | OUT | OUT values | Polkit restricted | Xorg | Wayland | tty |
 |-|:-:|-|:-:|-|:-:|-|:-:|-|
-| GetEmittedBrightness | ss | <ul><li>env DISPLAY</li><li>env XAUTHORITY</li></ul> | d | <ul><li>Current screen-emitted brightness, in pct</li></ul> | | ✔ | ✔ | ✔ |
+| GetEmittedBrightness | ss | <ul><li>env ID</li><li>env AUTH</li></ul> | d | <ul><li>Current screen-emitted brightness, in pct</li></ul> | | ✔ | ✔ | ✔ |
